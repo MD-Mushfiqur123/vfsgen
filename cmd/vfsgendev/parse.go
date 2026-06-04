@@ -88,7 +88,7 @@ func lookupNameAndComment(bctx build.Context, importPath, variableName string) (
 	return bpkg.Name, variableComment, nil
 }
 
-func stringifyAST(node interface{}) string {
+func stringifyAST(node any) string {
 	var buf bytes.Buffer
 	err := printer.Fprint(&buf, token.NewFileSet(), node)
 	if err != nil {
